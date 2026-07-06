@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Movie Recommender</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+<h1>Movie Recommendations System </h1>
+
+<form method="POST">
+    <input
+            type="text"
+            name="movie"
+            id="movieInput"
+            placeholder="Enter movie name"
+            list="movieSuggestions">
+    <datalist id="movieSuggestions">
+        {% for title in movie_titles %}
+        <option value ="{{ title }}">
+        {% endfor %}
+    </datalist>
+    <button type="submit">Recommend</button>
+</form>
+
+    {% if count > 0 %}
+    <div class="result-info">
+        <h2> Total Recommended Movies : {{ count }}</h2>
+    </div>
+    {% endif %}
+
+    {% if genre_count %}
+    <div class ="genre-summary">
+        <h2>Genres in Recommended Movies</h2>
+        <button class="genre-btn" onclick="filterMovies('All')">
+            All
+        </button>
+
+        {% for genre,total in genre_count.items() %}
+        <form method="POST" style="display:inline;">
+
+    <input type="hidden" name="movie" value="{{ request.form.get('movie','') }}">
+
+    <input type="hidden" name="genre" value="{{ genre }}">
+
+    <button type="submit" class="genre-btn">
+        {{ genre }} ({{ total }})
+    </button>
+
+</form>
+         {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="movie-grid">
+     {% for movie in recommendations %}
+      <div class ='movie-card' data-genres="{{ movie.genres|join(' ')}}">
+        <img src="{{ movie.poster }}"
+             alt="{{ movie.title }}"
+          onerror="this.src='https://via.placeholder.com/300x450?text=No+Poster'" >
+
+             <h3>{{movie.title}}</h3>
+             <p class="movie-info">
+                ⭐ IMDb : {{ movie.rating }}
+             </p>
+
+             <p class="movie-info">
+                📅 Year : {{ movie.year }}
+             </p>
+
+             <div class="genres">
+             {% for genre in  movie.genres %}
+                <span class="genre-badge">{{ genre }}</span>
+             {% endfor %}
+            </div>
+
+      </div>
+      {% endfor %}
+
+</div>
+    <script>
+function filterMovies(selectedGenre){
+
+    const cards = document.querySelectorAll(".movie-card");
+
+    cards.forEach(card => {
+
+        const genres = card.dataset.genres;
+
+        if(selectedGenre === "All"){
+            card.style.display = "block";
+        }
+        else if(genres.includes(selectedGenre)){
+            card.style.display = "block";
+        }
+        else{
+            card.style.display = "none";
+        }
+
+    });
+
+}
+</script>
+</body>
+</html>
