@@ -214,13 +214,9 @@ http://127.0.0.1:5000/
 
 ---
 
-## 👩‍💻 Author
+## Developer
 
-**Akansha Choudhary**
-
-
-
-GitHub: https://github.com/yourusername
+GitHub: https://github.com/Akansha-Choudhary
 
 ---
 
